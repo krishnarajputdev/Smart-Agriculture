@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Bot, User, Loader, Minimize2 } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
+import { API_URL } from '../apiConfig';
 
 const SUGGESTED_QUESTIONS = [
   "Which crop is best for black soil in Nashik?",
@@ -56,7 +57,7 @@ export default function ChatBot() {
     setLoading(true);
 
     try {
-      const res = await fetch('http://localhost:8000/chat', {
+      const res = await fetch(`${API_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

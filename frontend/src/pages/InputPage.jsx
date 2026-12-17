@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext';
 import { useToast } from '../components/Toast';
+import { API_URL } from '../apiConfig';
 
 export default function InputPage() {
   const { t } = useLang();
@@ -16,7 +17,7 @@ export default function InputPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/input', {
+      const response = await fetch(`${API_URL}/input`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

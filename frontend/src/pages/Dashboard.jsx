@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Calendar, ChevronDown, ChevronUp, AlertTriangle, Leaf, Clock, CheckCircle2 } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
+import { API_URL } from '../apiConfig';
 
 const PRIORITY_STYLE_BASE = {
   high:   { color: '#ffb4a8', bg: 'rgba(196, 69, 54, 0.15)'  },
@@ -203,7 +204,7 @@ export default function Dashboard() {
       } catch (_) {}
     }
     // Fallback: fetch tasks from DB and show basic view
-    fetch('http://localhost:8000/tasks')
+    fetch(`${API_URL}/tasks`)
       .then(res => res.json())
       .then(tasks => {
         if (tasks.length > 0) {

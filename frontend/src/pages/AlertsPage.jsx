@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, CloudRain, Info, Thermometer, Wind, Droplets, RefreshCw, MessageSquare } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
+import { API_URL } from '../apiConfig';
 
 const SEVERITY_STYLE = {
   High:   { bg: 'rgba(196, 69, 54, 0.15)',   border: '#c44536',   icon: <AlertTriangle size={20} color="#ffb4a8" /> },
@@ -20,7 +21,7 @@ export default function AlertsPage() {
   const [cityInput, setCityInput] = useState('Pune');
 
   const fetchAlerts = () => {
-    fetch('http://localhost:8000/alerts')
+    fetch(`${API_URL}/alerts`)
       .then(res => res.json())
       .then(data => { setAlerts(data); setLoading(false); })
       .catch(() => setLoading(false));
@@ -29,7 +30,7 @@ export default function AlertsPage() {
   const fetchWeather = (loc) => {
     if (!loc || !loc.trim()) return;
     setWeatherLoading(true);
-    fetch(`http://localhost:8000/weather?location=${encodeURIComponent(loc.trim())}`)
+    fetch(`${API_URL}/weather?location=${encodeURIComponent(loc.trim())}`)
       .then(res => res.json())
       .then(data => { setWeather({ ...data, location: loc.trim() }); setWeatherLoading(false); })
       .catch(() => setWeatherLoading(false));
@@ -43,7 +44,7 @@ export default function AlertsPage() {
   const handleRegisterPhone = async () => {
     if (!phone) return;
     try {
-      const res = await fetch(`http://localhost:8000/register-phone?phone=${encodeURIComponent(phone)}`, { method: 'POST' });
+      const res = await fetch(`${API_URL}/register-phone?phone=${encodeURIComponent(phone)}`, { method: 'POST' });
       const data = await res.json();
       setPhoneMsg(data.message);
     } catch {

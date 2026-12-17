@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sprout, DollarSign, Package, AlertCircle, CheckCircle, Leaf, TrendingUp } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
 import { useToast } from '../components/Toast';
+import { API_URL } from '../apiConfig';
 
 function FertilizerPage() {
   const { t } = useLang();
@@ -33,7 +34,7 @@ function FertilizerPage() {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/fertilizer-recommend', {
+      const response = await fetch(`${API_URL}/fertilizer-recommend`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

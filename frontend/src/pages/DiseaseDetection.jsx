@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UploadCloud, Activity } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
+import { API_URL } from '../apiConfig';
 
 export default function DiseaseDetection() {
   const { t } = useLang();
@@ -25,7 +26,7 @@ export default function DiseaseDetection() {
     formData.append('file', file);
 
     try {
-      const response = await fetch('http://localhost:8000/disease-detect', {
+      const response = await fetch(`${API_URL}/disease-detect`, {
         method: 'POST',
         body: formData
       });

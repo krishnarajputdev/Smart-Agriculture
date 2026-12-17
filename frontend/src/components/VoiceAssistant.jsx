@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Mic, MicOff, Volume2, VolumeX, Loader, Languages } from 'lucide-react';
+import { API_URL } from '../apiConfig';
 
 const SUPPORTED_LANGUAGES = [
   { code: 'en-US', name: 'English', flag: '🇺🇸' },
@@ -283,7 +284,7 @@ export default function VoiceAssistant({ onCommand, context = {}, onChatResponse
       
       try {
         // Call the chatbot API directly
-        const response = await fetch('http://localhost:8000/chat', {
+        const response = await fetch(`${API_URL}/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

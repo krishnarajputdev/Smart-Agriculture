@@ -4,6 +4,7 @@ import { Trophy, Sprout, Sparkles } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext';
 import { useToast } from '../components/Toast';
 import { SkeletonCard } from '../components/LoadingSkeleton';
+import { API_URL } from '../apiConfig';
 
 // Comprehensive crop image map — covers all 22 standard crops + extras
 // Keys are case-insensitive matched below
@@ -71,7 +72,7 @@ export default function RecommendationPage() {
     const inputId = localStorage.getItem('inputId');
     if (!inputId) return navigate('/');
 
-    fetch(`http://localhost:8000/recommend?input_id=${inputId}`)
+    fetch(`${API_URL}/recommend?input_id=${inputId}`)
       .then(res => res.json())
       .then(data => {
         setRecommendations(data);
@@ -97,7 +98,7 @@ export default function RecommendationPage() {
     setGenerating(true);
     const inputId = localStorage.getItem('inputId');
     try {
-      const response = await fetch(`http://localhost:8000/generate-plan?input_id=${inputId}`, {
+      const response = await fetch(`${API_URL}/generate-plan?input_id=${inputId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify([selectedCrop])

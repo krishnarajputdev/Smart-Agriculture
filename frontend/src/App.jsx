@@ -4,7 +4,6 @@ import { Leaf, Sprout, LayoutDashboard, Bell, Microscope, Droplet } from 'lucide
 import InputPage from './pages/InputPage';
 import RecommendationPage from './pages/RecommendationPage';
 import Dashboard from './pages/Dashboard';
-import TestDashboard from './pages/TestDashboard';
 import AlertsPage from './pages/AlertsPage';
 import DiseaseDetection from './pages/DiseaseDetection';
 import VoiceAssistantPage from './pages/VoiceAssistantPage';
@@ -82,7 +81,6 @@ function App() {
         <Navbar />
         <main className="container page-transition">
           <Routes>
-            <Route path="/" element={<TestDashboard />} />
             <Route path="/input" element={<InputPage />} />
             <Route path="/recommendation" element={<RecommendationPage />} />
             <Route path="/fertilizer" element={<FertilizerPage />} />
