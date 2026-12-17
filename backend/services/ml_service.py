@@ -13,10 +13,10 @@ try:
     with open(MODELS_DIR / "Label_rf_model.pkl", "rb") as f:
         crop_label_encoder = pickle.load(f)
     CROP_MODEL_LOADED = True
-    print("✅ Crop RF model loaded")
+    print("Crop RF model loaded")
 except Exception as e:
     CROP_MODEL_LOADED = False
-    print(f"⚠️  Crop model not loaded: {e}")
+    print(f"Crop model not loaded: {e}")
 
 # ── Load Disease Detection Model (CNN / Keras) ────────────────────────────────
 try:
@@ -27,20 +27,20 @@ try:
 
     disease_model = load_model(MODELS_DIR / "best_cnn_phase1.h5")
     DISEASE_MODEL_LOADED = True
-    print("✅ Disease CNN model loaded")
+    print("Disease CNN model loaded")
 except Exception as e:
     DISEASE_MODEL_LOADED = False
-    print(f"⚠️  Disease model not loaded: {e}")
+    print(f"Disease model not loaded: {e}")
 
 # ── Load Fertilizer Recommendation Model (ANN / Keras) ───────────────────────
 try:
     from tensorflow.keras.models import load_model as load_keras_model
     fertilizer_model = load_keras_model(MODELS_DIR / "ann_fertilizer_model.h5")
     FERTILIZER_MODEL_LOADED = True
-    print("✅ Fertilizer ANN model loaded")
+    print("Fertilizer ANN model loaded")
 except Exception as e:
     FERTILIZER_MODEL_LOADED = False
-    print(f"⚠️  Fertilizer model not loaded: {e}")
+    print(f"Fertilizer model not loaded: {e}")
 
 
 # ── Crop Recommendation ───────────────────────────────────────────────────────

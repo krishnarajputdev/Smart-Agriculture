@@ -28,15 +28,35 @@ export default function InputPage() {
           location: formData.location
         })
       });
+
+      if (!response.ok) {
+        let detail = '';
+        try {
+          const responseData = await response.json();
+          detail = responseData.detail || '';
+        } catch (parseError) {
+          console.error('Could not read the API error response:', parseError);
+        }
+        throw new Error(detail || `Backend returned HTTP ${response.status}`);
+      }
+
       const data = await response.json();
+      if (!data.id) {
+        throw new Error('Backend response did not include a saved record ID.');
+      }
       localStorage.setItem('inputId', data.id);
       success('✅ Soil data saved successfully!');
       setTimeout(() => navigate('/recommendation'), 500);
     } catch (err) {
       console.error(err);
-      error('❌ Failed to save data. Please check your connection.');
+      if (err instanceof TypeError) {
+        error(`❌ Cannot reach the backend at ${API_URL}. Make sure it is running and VITE_API_URL is correct.`);
+      } else {
+        error(`❌ Failed to save data: ${err.message}`);
+      }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
